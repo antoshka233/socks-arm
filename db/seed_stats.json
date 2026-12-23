@@ -1,0 +1,19 @@
+{
+  "categories": 10,
+  "rooms": 30,
+  "guests": 40,
+  "staff": 10,
+  "stays": 50,
+  "cells": 64,
+  "findings": 120,
+  "processing": 492,
+  "claims": 60,
+  "statuses": {
+    "issued": 30,
+    "utilized": 12,
+    "stored": 45,
+    "reserved": 6,
+    "registered": 15,
+    "processing": 12
+  }
+}

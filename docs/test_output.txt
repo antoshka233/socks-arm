@@ -1,0 +1,49 @@
+﻿python : test_01_tables (test_app.SchemaTests.test_01_tables) ... ok
+строка:1 знак:58
++ ... ncode\socks_arm; python -m unittest discover -s tests -v 2>&1 | Out-F ...
++                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_01_tables ..._tables) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_02_views (test_app.SchemaTests.test_02_views) ... ok
+test_03_indexes (test_app.SchemaTests.test_03_indexes) ... ok
+test_04_triggers (test_app.SchemaTests.test_04_triggers) ... ok
+test_05_foreign_key_enforced (test_app.SchemaTests.test_05_foreign_key_enforced) ... ok
+test_06_unique_finding_number (test_app.SchemaTests.test_06_unique_finding_number) ... ok
+test_07_unique_category_code (test_app.SchemaTests.test_07_unique_category_code) ... ok
+test_08_check_size_range (test_app.SchemaTests.test_08_check_size_range) ... ok
+test_09_check_location_room_consistency (test_app.SchemaTests.test_09_check_location_room_consistency) ... ok
+test_10_check_claim_status_finding (test_app.SchemaTests.test_10_check_claim_status_finding) ... ok
+test_24_create_finding_creates_operations (test_app.ServiceTests.test_24_create_finding_creates_operations) ... ok
+test_25_complete_operation (test_app.ServiceTests.test_25_complete_operation) ... ok
+test_26_move_to_storage (test_app.ServiceTests.test_26_move_to_storage) ... ok
+test_27_write_off (test_app.ServiceTests.test_27_write_off) ... ok
+test_28_operational_report (test_app.ServiceTests.test_28_operational_report) ... ok
+test_29_summary_report (test_app.ServiceTests.test_29_summary_report) ... ok
+test_30_problem_report (test_app.ServiceTests.test_30_problem_report) ... ok
+test_31_search_and_filters (test_app.ServiceTests.test_31_search_and_filters) ... ok
+test_32_csv_export (test_app.ServiceTests.test_32_csv_export) ... ok
+test_33_build_db_rebuild (test_app.ServiceTests.test_33_build_db_rebuild) ... ok
+test_34_validation_future_date (test_app.ServiceTests.test_34_validation_future_date) ... ok
+test_35_validation_bad_time (test_app.ServiceTests.test_35_validation_bad_time) ... ok
+test_36_validation_room_required (test_app.ServiceTests.test_36_validation_room_required) ... ok
+test_37_claim_matching (test_app.ServiceTests.test_37_claim_matching) ... ok
+test_38_dashboard (test_app.ServiceTests.test_38_dashboard) ... ok
+test_11_history_on_create (test_app.TriggerTests.test_11_history_on_create) ... ok
+test_12_history_on_status_change (test_app.TriggerTests.test_12_history_on_status_change) ... ok
+test_13_forbidden_transition (test_app.TriggerTests.test_13_forbidden_transition) ... ok
+test_14_allowed_transition (test_app.TriggerTests.test_14_allowed_transition) ... ok
+test_15_storage_requires_cell (test_app.TriggerTests.test_15_storage_requires_cell) ... ok
+test_16_delete_guard (test_app.TriggerTests.test_16_delete_guard) ... ok
+test_17_unique_active_cell (test_app.TriggerTests.test_17_unique_active_cell) ... ok
+test_18_claim_confirm_requires_storage (test_app.TriggerTests.test_18_claim_confirm_requires_storage) ... ok
+test_19_claim_confirm_sync (test_app.TriggerTests.test_19_claim_confirm_sync) ... ok
+test_20_claim_issue_sync (test_app.TriggerTests.test_20_claim_issue_sync) ... ok
+test_21_claim_reject_returns_storage (test_app.TriggerTests.test_21_claim_reject_returns_storage) ... ok
+test_22_one_active_claim (test_app.TriggerTests.test_22_one_active_claim) ... ok
+test_23_transaction_rollback (test_app.TriggerTests.test_23_transaction_rollback) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 3.137s
+
+OK

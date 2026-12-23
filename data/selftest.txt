@@ -1,0 +1,8 @@
+OK
+findings=120
+stored=51
+claims=13
+cells=51
+overdue=18
+issued=30
+db=C:\Users\konat\AppData\Local\Temp\opencode\socks_arm\data\socks.db

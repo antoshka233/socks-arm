@@ -1,0 +1,91 @@
+%%{init: {'theme':'base', 'themeVariables': {'fontFamily':'Times New Roman','fontSize':'15px','primaryColor':'#FFFFFF','primaryTextColor':'#1E2A24','primaryBorderColor':'#2E7D5B','lineColor':'#6B7A70'}}}%%
+erDiagram
+  CATEGORY ||--o{ FINDING : ""
+  CATEGORY o|--o{ CLAIM : ""
+  ROOM ||--o{ STAY : ""
+  GUEST ||--o{ STAY : ""
+  ROOM o|--o{ FINDING : ""
+  ROOM o|--o{ CLAIM : ""
+  GUEST ||--o{ CLAIM : ""
+  STAFF ||--o{ FINDING : ""
+  STAFF o|--o{ PROCESSING : ""
+  STAFF o|--o{ CLAIM : ""
+  STORAGE_CELL o|--o{ FINDING : ""
+  FINDING ||--o{ PROCESSING : ""
+  FINDING ||--o{ FINDING_HISTORY : ""
+  FINDING o|--o{ CLAIM : ""
+
+  CATEGORY {
+    int id PK
+    string code
+    string name
+    int is_premium
+  }
+  ROOM {
+    int id PK
+    string number
+    int floor
+    string category
+    string status
+  }
+  GUEST {
+    int id PK
+    string full_name
+    string phone
+    string email
+  }
+  STAFF {
+    int id PK
+    string personnel_no
+    string full_name
+    string role
+    int is_active
+  }
+  STAY {
+    int id PK
+    int guest_id FK
+    int room_id FK
+    date check_in
+    date check_out
+  }
+  STORAGE_CELL {
+    int id PK
+    string code
+    string zone
+    int shelf
+    string status
+  }
+  FINDING {
+    int id PK
+    string reg_number
+    date found_date
+    string location_type
+    int room_id FK
+    int category_id FK
+    string color
+    int size_cm
+    int storage_cell_id FK
+    string status
+  }
+  CLAIM {
+    int id PK
+    string claim_number
+    date created_date
+    int guest_id FK
+    int finding_id FK
+    string status
+  }
+  PROCESSING {
+    int id PK
+    int finding_id FK
+    string operation
+    date planned_date
+    string status
+  }
+  FINDING_HISTORY {
+    int id PK
+    int finding_id FK
+    string old_status
+    string new_status
+    datetime changed_at
+  }

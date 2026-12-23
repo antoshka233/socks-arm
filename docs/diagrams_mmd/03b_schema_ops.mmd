@@ -1,0 +1,36 @@
+%%{init: {'theme':'base', 'themeVariables': {'fontFamily':'Times New Roman','fontSize':'16px','primaryColor':'#FFFFFF','primaryTextColor':'#1E2A24','primaryBorderColor':'#2E7D5B','lineColor':'#6B7A70'}}}%%
+erDiagram
+  FINDING ||--o{ PROCESSING : "finding_id"
+  FINDING ||--o{ FINDING_HISTORY : "finding_id"
+  FINDING o|--o{ CLAIM : "finding_id"
+
+  FINDING {
+    int id PK
+    string reg_number UK
+    int category_id FK
+    int room_id FK
+    int found_by FK
+    int storage_cell_id FK
+    string status
+  }
+  CLAIM {
+    int id PK
+    string claim_number UK
+    int guest_id FK
+    int room_id FK
+    int desired_category_id FK
+    int finding_id FK
+    int processed_by FK
+    string status
+  }
+  PROCESSING {
+    int id PK
+    int finding_id FK
+    string operation
+    string status
+  }
+  FINDING_HISTORY {
+    int id PK
+    int finding_id FK
+    datetime changed_at
+  }

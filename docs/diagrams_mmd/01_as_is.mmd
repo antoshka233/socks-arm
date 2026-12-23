@@ -1,0 +1,14 @@
+%%{init: {'theme':'base', 'themeVariables': {'fontFamily':'Times New Roman','fontSize':'16px','primaryColor':'#F3F6F1','primaryTextColor':'#1E2A24','primaryBorderColor':'#2E7D5B','lineColor':'#6B7A70','secondaryColor':'#E4F1E9','tertiaryColor':'#FBF1DC'}}}%%
+flowchart LR
+  A["Бумажный журнал находок<br/>запись от руки, дата, номер"] --> B["Excel-таблицы<br/>перенос данных, ручные формулы"]
+  B --> C["Телефон и мессенджеры<br/>заявки гостей, поиск вручную"]
+  C --> D["Карточки и папки<br/>хранение, пометки о выдаче"]
+  D --> E["Отчёт руководителю<br/>подготовка 1–2 дня"]
+  P1["двойной ввод<br/>и потеря истории"] -.-> B
+  P2["ошибки поиска<br/>и ручных расчётов"] -.-> C
+  P3["просроченные находки<br/>и занятые ячейки"] -.-> D
+  P4["итоги не сходятся<br/>с журналом"] -.-> E
+  classDef step fill:#FFFFFF,stroke:#2E7D5B,color:#1E2A24
+  classDef bad fill:#F8E7E4,stroke:#B24A3F,color:#B24A3F,stroke-dasharray: 4 3
+  class A,B,C,D,E step
+  class P1,P2,P3,P4 bad

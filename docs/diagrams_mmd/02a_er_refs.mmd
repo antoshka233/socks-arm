@@ -1,0 +1,42 @@
+%%{init: {'theme':'base', 'themeVariables': {'fontFamily':'Times New Roman','fontSize':'16px','primaryColor':'#FFFFFF','primaryTextColor':'#1E2A24','primaryBorderColor':'#2E7D5B','lineColor':'#6B7A70'}}}%%
+erDiagram
+  GUEST ||--o{ STAY : ""
+  ROOM ||--o{ STAY : ""
+
+  CATEGORY {
+    int id PK
+    string code
+    string name
+    int is_premium
+  }
+  ROOM {
+    int id PK
+    string number
+    int floor
+    string status
+  }
+  GUEST {
+    int id PK
+    string full_name
+    string phone
+  }
+  STAFF {
+    int id PK
+    string personnel_no
+    string full_name
+    string role
+  }
+  STAY {
+    int id PK
+    int guest_id FK
+    int room_id FK
+    date check_in
+    date check_out
+  }
+  STORAGE_CELL {
+    int id PK
+    string code
+    string zone
+    int shelf
+    string status
+  }

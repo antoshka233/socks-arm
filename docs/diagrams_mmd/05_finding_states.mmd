@@ -1,0 +1,18 @@
+%%{init: {'theme':'base', 'themeVariables': {'fontFamily':'Times New Roman','fontSize':'16px','primaryColor':'#FFFFFF','primaryTextColor':'#1E2A24','primaryBorderColor':'#2E7D5B','lineColor':'#6B7A70'}}}%%
+stateDiagram-v2
+  direction TB
+  [*] --> ZR
+  state "Зарегистрирована" as ZR
+  state "На обработке" as OB
+  state "На хранении" as HR
+  state "Забронирована" as BR
+  state "Выдана" as VD
+  state "Утилизирована" as UT
+  ZR --> OB : В обработку
+  OB --> HR : Разместить
+  HR --> BR : Подтвердить заявку
+  BR --> HR : Отклонить заявку
+  BR --> VD : Выдать
+  HR --> UT : Списать
+  VD --> [*]
+  UT --> [*]

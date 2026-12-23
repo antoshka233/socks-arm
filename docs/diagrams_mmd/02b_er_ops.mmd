@@ -1,0 +1,44 @@
+%%{init: {'theme':'base', 'themeVariables': {'fontFamily':'Times New Roman','fontSize':'16px','primaryColor':'#FFFFFF','primaryTextColor':'#1E2A24','primaryBorderColor':'#2E7D5B','lineColor':'#6B7A70'}}}%%
+erDiagram
+  FINDING ||--o{ PROCESSING : "содержит"
+  FINDING ||--o{ FINDING_HISTORY : "журналирует"
+  FINDING o|--o{ CLAIM : "соответствует"
+  GUEST ||--o{ CLAIM : "подаёт"
+
+  FINDING {
+    int id PK
+    string reg_number
+    date found_date
+    string location_type
+    int room_id FK
+    int category_id FK
+    string color
+    int size_cm
+    int storage_cell_id FK
+    string status
+  }
+  CLAIM {
+    int id PK
+    string claim_number
+    int guest_id FK
+    int finding_id FK
+    string status
+  }
+  PROCESSING {
+    int id PK
+    int finding_id FK
+    string operation
+    date planned_date
+    string status
+  }
+  FINDING_HISTORY {
+    int id PK
+    int finding_id FK
+    string old_status
+    string new_status
+    datetime changed_at
+  }
+  GUEST {
+    int id PK
+    string full_name
+  }

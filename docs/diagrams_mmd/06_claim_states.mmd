@@ -1,0 +1,17 @@
+%%{init: {'theme':'base', 'themeVariables': {'fontFamily':'Times New Roman','fontSize':'16px','primaryColor':'#FFFFFF','primaryTextColor':'#1E2A24','primaryBorderColor':'#2E7D5B','lineColor':'#6B7A70'}}}%%
+stateDiagram-v2
+  direction TB
+  [*] --> NEW
+  state "Новая" as NEW
+  state "На проверке" as CHK
+  state "Подтверждена" as CNF
+  state "Отклонена" as REJ
+  state "Выдана" as ISS
+  NEW --> CHK : Взять в работу
+  NEW --> REJ : Отклонить
+  CHK --> CNF : Подтвердить совпадение
+  CHK --> REJ : Отклонить
+  CNF --> ISS : Выдать
+  CNF --> REJ : Отменить
+  ISS --> [*]
+  REJ --> [*]
